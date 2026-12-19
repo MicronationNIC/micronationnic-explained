@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>\!!index.title!!\</title>
+        <link rel="stylesheet" href="./style.css">
+    </head>
+    <body>
+        <h1>MicronationNIC</h1>
+        <p>MicronationNIC's goal is to provide micronations with ccTLDs within its zones. ICANN ccTLDs, which are the two-character top-level domains, such as .mx (México), .us (United States), .de (Germany), and even .tv (Tuvalu), are typically not granted to micronations. ICANN (usually) bases ccTLD assignments on the ISO 3166-1 alpha-2 code. We, however, provide some TLDs, including 2-character TLDs, to micronations. However, our domains are not resolvable by everyone. In fact, most computers around the world are not configured to resolve our domains. However, we provide DNS infrastructure, as well as some other infrastructure and tools, as part of accomplishing our goal. This way, users are empowered to voluntarily configure their devices to resolve these top-level domains for micronations. If you're interested in doing so yourself, this website is for you. If you're a developer and want to get a domain name, we have some information about that here as well. If you're a micronational leader and you want a TLD for your country, we also have some information for that.</p>
+        <p>MicronationNIC's official DNS servers work by forwarding DNS requests to different DNS servers depending on the TLD, with (on the main endpoints) forwarding other requests to DNS servers for other roots. You can find the various subnics (what we call the NICs that are a part of us, which is generally one for each micronation) on <a href="/subnics-json">this page</a>. For example, when you ask an official MicronationNIC DNS server for irovi.po, that DNS server will then ask 3.134.89.98:1901 (PONIC's DoT endpoint) for the records of that domain name.</p>
+        <p>Because most ACME servers (the servers that attest to a certificate being official for a particular domain name) will not issue a certificate for non-ICANN zones, we run our own ACME server. Our ACME server's endpoint is https://ca.micronationnic.po/acme/acme/directory (MicronationNIC domain name). This also means that our certificates are (to our knowledge) not trusted by default on any major computer system. Instead, users will need to manually configure their devices to trust these certificates. See how to do that in the "Trusting MicronationNIC Certificates" section under "For End Users". We accept both DNS-01 and HTTP-01 challenge types.</p>
+        <p>Note: After a domain name, we will specify whether it is an OpenNIC domain name, a MicronationNIC domain name, or an ICANN domain name.</p>
+        <h2>For End Users</h2>
+        <h3>Configuring DNS</h3>
+        <p>Conventional DNS servers, such as 1.1.1.1 (Cloudflare DNS) and 8.8.8.8 (Google DNS) do not resolve MicronationNIC domain names. Therefore, in order for your devices to resolve MicronationNIC domain names, you need to configure your computer to resolve these domain names. You can check <a href="/dns-json">this page</a> for a list of DNS servers, as well as which other root zones they resolve (such as whether they resolve ICANN domains and whether they resolve OpenNIC domains alongside MicronationNIC domains).</p>
+        <p>The process for changing DNS server varies by device, but here are a few (if your device is not listed here, look up how to change DNS settings for your device):</p>
+        <h4>Google Pixel devices</h4>
+        <ol>
+            <li>Open your settings</li>
+            <li>Go to network settings</li>
+            <li>Select "Private DNS"</li>
+            <li>Select the option to use a custom DNS server</li>
+            <li>Enter the DNS address of the desired DNS server (must be DNS over TLS with a hostname instead of an IP address). For example, microdns.xclamate.com (ICANN domain name)</li>
+        </ol>
+        <p>Important note: your device needs to already be configured to be able to find that DNS server.</p>
+        <h4>Microsoft Windows 11</h4>
+        <ol>
+            <li>Open settings (windows key + I)</li>
+            <li>Go to your network settings</li>
+            <li>If you are using Wi-Fi, go to Wi-Fi and click on the properties of your network. If you are using ethernet, go to Ethernet.</li>
+            <li>Go to the option for DNS server</li>
+            <li>Set it to manual</li>
+            <li>Make your first server listed there be a MicronationNIC-resolving DNS server, such as 3.134.89.98</li>
+        </ol>
+        <p>Important note: These settings are per-network, so you will need to change them for every network that you use.</p>
+        <h3>Trusting the MicronationNIC Root Certificate Authority</h3>
+        <p>First, some important notes about this. Doing this makes your computer trust our TLS certificates. This helps you stay safe when visiting MicronationNIC websites, because it makes it easier to know that the MicronationNIC website you visit is the MicronationNIC website that you are trying to visit, rather than a spoofed website. However, this also means that the MicronationNIC certificate authority can theoretically be used to sign spoofed certificates as well, even those that are not claimed by MicronationNIC. We do not issue certificates for any domain names that are not MicronationNIC domain names. However, we may issue certificates for IP addresses, so long as they can prove, through a supported challenge type, that they actually control the host behind that IP address. Similarly, when trying to obtain a certificate for a domain name, they must prove that they control that domain name in the MicronationNIC root zone, which is done by a challenge as well (either DNS-01 or HTTP-01). Additionally, these certificate authorities (CAs) expire about 10 years after they are created. We will issue a new root CA before then, and you will need to trust the new CA. However, you should not revoke the old root CA until it has actually expired, UNLESS the old CA private key is leaked OR you no longer wish to trust MicronationNIC's root certificate authorities. If you decide to trust the MicronationNIC Root Certificate Authority, it is recommended that you join the MicronationNIC discord server <a href="https://discord.gg/u9gNTrPAhd">here (ICANN domain name)</a>. This way, we can let you know when it is time to get new certificates, as well as if we discover a leak of our CA private key. The current root CA public key can be downloaded <a href="/ca/current">here</a>. If there is an old certificate that has not yet expired, you can also download that <a href="/ca/previous">here</a>, but if that returns 404, then there is no such certificate and you only need the first. Note that some services do not use your operating system's default keystore, in which case the certificates will need to be trusted for each of those separately.</p>
+        <p>Here are some systems and how to trust certificate authorities there (if you can't find yours here, look up how to add a certificate authority in your system):</p>
+        <h4>Google Pixel devices</h4>
+        <h5>Trusting Certificates</h5>
+        <ol>
+            <li>Download the certificate (make sure that the certificate is the correct certificate)</li>
+            <li>Open settings</li>
+            <li>Go to privacy and security settings</li>
+            <li>Scroll down and click on additional privacy and security settings</li>
+            <li>Open encryption and certificate settings</li>
+            <li>Press on the button to install a certificate</li>
+            <li>Select certificate authority</li>
+            <li>Press install anyway</li>
+            <li>Authenticate</li>
+            <li>Select the appropriate certificate authority</li>
+        </ol>
+        <h5>Revoking Certificates</h5>
+        <ol>
+            <li>Open settings</li>
+            <li>Go to privacy and security settings</li>
+            <li>Scroll down and click on additional privacy and security settings</li>
+            <li>Open encryption and certificate settings</li>
+            <li>Select the option to show user-installed certificates</li>
+            <li>Select the certificate authority you would like to remove from your device</li>
+            <li>Click the button to remove the certificate authority</li>
+        </ol>
+        <h4>Windows 11 Devices</h4>
+        <h5>Trusting Certificates</h5>
+        <ol>
+            <li>Download the certificate (make sure that the certificate is the correct certificate)</li>
+            <li>Open the certificate</li>
+            <li>Press Install Certificate</li>
+            <li>Decide whether you want to install for your user or for the local computer (we recommend the local computer if you can)</li>
+            <li>Press next</li>
+            <li>Follow the prompts that the installation wizard gives you</li>
+        </ol>
+        <h5>Revoking Certificates</h5>
+        <ol>
+            <li>Open the certificate manager</li>
+            <li>Select the dropdown for the folder folder for trusted root certificate authorities</li>
+            <li>Within that folder, select the folder for certificates</li>
+            <li>Look for the certificate you want to remove and select it</li>
+            <li>Click on the red X button</li>
+            <li>Follow any prompts given to you</li>
+        </ol>
+        <h4>Firefox Browser (Desktop)</h4>
+        <h5>Trusting Certificates</h5>
+        <ol>
+            <li>Download the certificate (make sure that the certificate is the correct certificate)</li>
+            <li>Open Firefox</li>
+            <li>Go to about:preferences</li>
+            <li>Go to privacy and security</li>
+            <li>At the bottom of that page, go to advanced settings</li>
+            <li>At the bottom of that page, go to manage certificates</li>
+            <li>Press import</li>
+            <li>Select your certificate file</li>
+            <li>Enable the certificate for both email and web</li>
+            <li>Click on the button to add the certificate</li>
+        </ol>
+        <h5>Revoking Certificates</h5>
+        <ol>
+            <li>Open Firefox</li>
+            <li>Go to about:preferences</li>
+            <li>Go to privacy and security</li>
+            <li>At the bottom of that page, go to advanced settings</li>
+            <li>At the bottom of that page, go to manage certificates</li>
+            <li>Select the authorities section</li>
+            <li>Find and select the certificate you want to revoke</li>
+            <li>Press the button to remove or untrust the certificate</li>
+            <li>Follow any prompts given to you by the browser</li>
+        </ol>
+        <h5>Seeing Who Issued a Website's Certificate</h5>
+        <p>When you hover over the shield icon next to the domain name, Firefox will tell you who signed the website's certificate. If you are visiting a website whose certificate was signed by us, it should say "MicronationNIC".</p>
+        <h3>A Note On Browsers</h3>
+        <p>Most browsers will treat MicronationNIC (and other alternate root) domain names as search queries by default. The solution is to simply append a forwardslash character (/) at the end of the URL. However, you can also fix this in Firefox by doing the following:</p>
+        <ol>
+            <li>Open Firefox</li>
+            <li>Go to about:config</li>
+            <li>If you get a warning, simply press the button to continue anyway</li>
+            <li>For each TLD, enter browser.fixup.domainsuffixwhitelist.&lt;whatever the TLD is&gt; into the search bar and then select boolean on the bottom and click on the plus button that is in the bottom right corner of the page (you may need to scroll)</li>
+        </ol>
+        <p>Additionally, browsers treat the second level domain as the registerable level of the domain, which means that websites with the same 2LD can share cookies. For example, websitea.fdc.po and websiteb.fdc.po are treated as the same registerable domain, but websitec.po is not. Unfortunately, no major browser that we know of provides a solution for this.</p>
+        <h2>For Developers</h2>
+        <p>Please understand that our domain names are not resolved by ICANN-only DNS servers. This means that most of the world's computers are not configured to resolve these domains.</p>
+        <h3>Registering a MicronationNIC Domain Name</h3>
+        <p>We have an official registrar. You can visit the registrar at <a href="https://irovi.po/">https://irovi.po/ (MicronationNIC domain name)</a>. You will need to create an account (which is free of charge) in order to register a domain name. Then, return to the homepage and look up a domain name that you want. If it is available, you will be able to register the domain name. Please read the registry's ToS as well when doing so. Note that Irovi may not support all MicronationNIC TLDs and 2LDs. There may also be alternative registrars. Registries may impose their own requirements for domain name registration, including without limitation requirements relating to citizenship, residence, or other requirements. The registries may also impose a fee. The requirements and fees may differ by suffix, even for the same registry.</p>
+        <h3>Our ACME Server</h3>
+        <p>Our ACME server's directory endpoint is https://ca.micronationnic.po/acme/acme/directory (MicronationNIC domain name). We support DNS-01 and HTTP-01 challenges. Note that we only issue certificates with an SAN of an IP address or a MicronationNIC domain name. We do not issue certificates for any other zone, such as OpenNIC and ICANN zones.</p>
+        <h3>Starting a Registrar</h3>
+        <p>If you would like to start a registrar, check out <a href="https://github.com/MicronationNIC/domain-registrar-site">this GitHub repository (ICANN domain name)</a>. Once you have your registrar, you should contact registries to see if any will allow your registrar to register domains.</p>
+        <h3>Creating a MicronationNIC DNS Server</h3>
+        <p>If you would like a MicronationNIC DNS server for yourself, look at <a href="/subnics-json">this page</a> to see what subnics we have. Configure your DNS server to forward requests to at least one or two DNS servers per subnic, but ideally only when the user is attempting to resolve a TLD that is managed by that subnic. You may also configure your DNS server to forward requests for non-MicronationNIC zones. If you would like your DNS server to be included in our directory, email us at <a href="mailto:micronationnic@xclamate.com">micronationnic@xclamate.com (ICANN domain name)</a>.</p>
+        <h2>For Micronational Leaders</h2>
+        <p>Do you want a MicronationNIC TLD of your own? If so, then this is the section for you.</p>
+        <h3>Joining MicronationNIC</h3>
+        <p>In order to join MicronationNIC, you will need an OTi Standard Country Code (OSCC). In order to get one, email us at <a href="mailto:micronationnic@xclamate.com">micronationnic@xclamate.com (ICANN domain name)</a>. We need basic information about your country, such as (a) the official languages of your country, if any, (b) the name of your country in each of those languages as well as in English and Syeiru Kus, (c) your territory, if any, in the form of a list of lists of GPS coordinates, (d) a contact email address, and (e) a flag of your country (preferably an SVG file) if you have one. Syeiru Kus is the official language of OTi. You can learn more about the language <a href="https://lingocon.com/lang/syeiru-kus">here (ICANN domain name)</a>. We can help you name your country in Syeiru Kus if your country does not have a name in the language. The OSCC is a 4-digit hexadecimal number that identifies countries.</p>
+        <p>Once you have an OSCC, email us at <a href="mailto:micronationnic@xclamate.com">micronationnic@xclamate.com (ICANN domain name)</a> to discuss which TLD you want and whether you are eligible. We recommend a TLD that is in ISO 3166 alpha-2's user-assigned sections, which are AA, QM to QZ, XA to XZ, and ZZ, because these unlikely to ever be taken by ICANN. However, this is not required. We do require that the TLD is not already part of ICANN nor OpenNIC nor MicronationNIC. Additionally, if it ever becomes an ICANN or OpenNIC TLD, we will need to reassign your TLD to a new one. We reserve the right to deny any application for any reason.</p>
+        <p>Once your application is approved, you must establish a registry. You can use our registry software, which can be found <a href="https://github.com/MicronationNIC/domain-registry-service">here</a>. You will need a server that allows you to host DNS and also an HTTPS website. You will also need a DNS server, which shall resolve your domain names but shall return an authoritative NXDOMAIN for any domain of your TLDs that is not registered. For the DNS server, you can look into using CoreDNS. You can use a service like a Racknerd VPS. Once you are done setting it up, email us again so we can add your registry to our directory. If this is not done in a timely manner, we may assign your TLD to another micronation.</p>
+        <p>After you have been included as a subnic, you can ask us at the same email address to have your domain names registerable with Irovi. Alternatively, you can do this with any other registrar. We do generally requrie that you eventually get a registrar for at least one suffix of each of your TLDs, which may be the TLD itself.</p>
+    </body>
+</html>
